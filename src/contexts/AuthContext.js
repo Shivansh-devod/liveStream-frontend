@@ -74,7 +74,7 @@ export function AuthProvider({ children }) {
   const signInWithGoogle = async () => {
     try {
       setLoading(true);
-      const result = await signInWithPopup(auth, googleProvider);
+      await signInWithPopup(auth, googleProvider);
       return { success: true };
     } catch (error) {
       console.error('Google sign in error:', error);
