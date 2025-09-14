@@ -14,12 +14,13 @@ export function SocketProvider({ children }) {
 
   useEffect(() => {
     // Connect to backend server
-    const newSocket = io(process.env.REACT_APP_SERVER_URL || 'http://localhost:3001', {
-      transports: ['websocket'],
+    const newSocket = io(process.env.REACT_APP_SERVER_URL || 'https://livestream-backend-f43a.onrender.com', {
+      transports: ['websocket', 'polling'],
       autoConnect: true,
       reconnection: true,
       reconnectionAttempts: 5,
       reconnectionDelay: 1000,
+      timeout: 20000,
     });
 
     // Connection event handlers
